@@ -62,11 +62,10 @@ High-level TODOs
    - This is heavy and should be gated behind explicit flags and runner capabilities.
    - Consider running this only in a dedicated CI job (not on goreleaser invoked in arbitrary environments).
 
-7. Secrets and CI environment
-   - Document secrets required by system tests (examples found in current GH Actions workflow):
-     - `CUSTOMER`, `USERNAME`, `PASSWORD`, `CLIENT_ID_PROD`, `SECRET_KEY_PROD`, `REGISTRY_USERNAME`, `REGISTRY_PASSWORD`.
-   - If tests need image pushes or pulls, ensure `QUAYIO_REGISTRY_USERNAME` and `QUAYIO_REGISTRY_PASSWORD` (or equivalent) are available.
-   - Ensure secrets are not echoed in logs.
+7. [DONE] Secrets and CI environment
+   - Documented in `docs/goreleaser-e2e.md`: the release workflow fills the smoke-test settings from the GitHub Actions secrets `CUSTOMER`, `USERNAME`, `PASSWORD`, `CLIENT_ID_PROD`, `SECRET_KEY_PROD`, `REGISTRY_USERNAME`, and `REGISTRY_PASSWORD`. The workflow passes `CLIENT_ID_PROD` as `CLIENT_ID` and `SECRET_KEY_PROD` as `SECRET_KEY`.
+   - `QUAYIO_REGISTRY_USERNAME` and `QUAYIO_REGISTRY_PASSWORD` are used only for the Quay registry login, not passed to the hook. The current smoke tests do not need image pushes or pulls.
+   - The guide warns not to print secret values or put them in `.goreleaser.yaml`.
 
 8. Logging and artifacts
    - Ensure test output is streamed to the goreleaser logs for debugging.
@@ -111,7 +110,7 @@ High-level TODOs
 Concrete next steps (priority order)
 -----------------------------------
 1. Replace the current split-line hook with a single-script hook (already implemented locally). Verify the script runs end-to-end in CI.
-2. Implement artifact discovery (glob) in the script and add `E2E_FAIL_ON_ERROR` support.
+2. [DONE] Implement artifact discovery (glob) in the script and add `E2E_FAIL_ON_ERROR` support. Implemented in `.github/scripts/goreleaser-post-e2e.sh` (see items 3 and 4).
 3. [DONE] Add a short README entry (this TODO) into `docs/` explaining how to enable the tests and what runner prerequisites exist. See `docs/goreleaser-e2e.md`.
 4. If required, implement an optional containerized test-runner image to reduce host dependencies.
 5. If full system-tests are desired in goreleaser, implement a gated flow using `GORELEASER_E2E_MODE=system` that clones `armosec/system-tests` and runs the test runner (requires careful gating, secrets and runner capability checks).

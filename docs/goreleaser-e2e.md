@@ -69,7 +69,7 @@ The release workflow passes these environment variables to the GoReleaser step, 
 - `CLIENT`
 - Smoke-test settings: `CUSTOMER`, `USERNAME`, `PASSWORD`, `CLIENT_ID`, `SECRET_KEY`, `REGISTRY_USERNAME`, `REGISTRY_PASSWORD`
 
-The workflow fills the secret values from GitHub Actions secrets. Do not print these values or put them in `.goreleaser.yaml`.
+The workflow fills the smoke-test settings from these GitHub Actions secrets: `CUSTOMER`, `USERNAME`, `PASSWORD`, `CLIENT_ID_PROD`, `SECRET_KEY_PROD`, `REGISTRY_USERNAME`, and `REGISTRY_PASSWORD`. The workflow passes `CLIENT_ID_PROD` as `CLIENT_ID` and `SECRET_KEY_PROD` as `SECRET_KEY`. The workflow uses `QUAYIO_REGISTRY_USERNAME` and `QUAYIO_REGISTRY_PASSWORD` only for the Quay registry login, so the hook does not receive them. Do not print these values or put them in `.goreleaser.yaml`.
 
 ## Run the hook locally
 
